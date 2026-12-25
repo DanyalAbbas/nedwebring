@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NED CSIT Webring</title>
+  <meta name="description" content="A webring for Computer Science & Information Technology students and alumni at NED University of Engineering & Technology, Karachi." />
+  <meta name="keywords" content="webring, NEDUET, NED University, CSIT, Computer Science, Karachi, personal websites, student portfolio" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NED CSIT Webring" />
+  <meta property="og:description" content="A webring for Computer Science & Information Technology students and alumni at NED University, Karachi." />
+  <meta property="twitter:card" content="summary" />
+  <meta property="twitter:title" content="NED CSIT Webring" />
+  <meta property="twitter:description" content="A webring for Computer Science & Information Technology students and alumni at NED University, Karachi." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./webAssets/ned-logo.png" />
+  <link rel="apple-touch-icon" href="./webAssets/ned-logo.png" />
+
+  <!-- Local fonts + styles -->
+  <link rel="preload" href="./webAssets/fonts/LMRoman10-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Data first, then logic. Add new entries at the bottom. -->
+  <script src="./javascript/helpers.js"></script>
+  <script>
+    const webringData = {
+      "sites": [
+        // ↓↓↓ DEMO ENTRIES — replace with real student websites ↓↓↓
+        { "name": "Ayesha Khan", "year": 2026, "website": "portfolios/ayesha-khan/" },
+        { "name": "Bilal Ahmed", "year": 2025, "website": "portfolios/bilal-ahmed/" },
+        { "name": "Fatima Noor", "year": 2027, "website": "portfolios/fatima-noor/" },
+        { "name": "Hamza Siddiqui", "year": 2024, "website": "portfolios/hamza-siddiqui/" },
+        { "name": "Zainab Raza", "year": 2028, "website": "portfolios/zainab-raza/" },
+        { "name": "Muhammad Usman", "year": 2026, "website": "portfolios/muhammad-usman/" },
+        { "name": "Sana Tariq", "year": 2027, "website": "portfolios/sana-tariq/" },
+        { "name": "Ali Mehdi", "year": 2025, "website": "portfolios/ali-mehdi/" },
+        { "name": "Hira Sheikh", "year": 2028, "website": "portfolios/hira-sheikh/" },
+        { "name": "Omar Farooq", "year": 2024, "website": "portfolios/omar-farooq/" },
+        { "name": "Maham Iqbal", "year": 2029, "website": "portfolios/maham-iqbal/" },
+        { "name": "Danish Ali", "year": 2026, "website": "portfolios/danish-ali/" },
+        { "name": "Rabia Hassan", "year": 2027, "website": "portfolios/rabia-hassan/" },
+        { "name": "Talha Mahmood", "year": 2028, "website": "portfolios/talha-mahmood/" },
+        { "name": "Iqra Javed", "year": 2025, "website": "portfolios/iqra-javed/" },
+        { "name": "Saad Rehman", "year": 2029, "website": "portfolios/saad-rehman/" }
+        // ↑ ADD YOUR SITE ABOVE THIS LINE ↑
+      ]
+    };
+  </script>
+  <script src="./javascript/d3.v7.min.js" defer></script>
+  <script src="./javascript/d3-ring-chart.js" defer></script>
+  <script src="./javascript/script.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <!-- Desktop header lockup (left-aligned, using provided icon) -->
+    <header class="site-header">
+      <a class="logo-lockup" href="./" aria-label="NED CSIT Webring home">
+        <img class="logo-icon" src="./webAssets/ned-logo.png" alt="NED University emblem" width="54" height="54" />
+        <span class="logo-title">
+          <span class="logo-kicker">NED UNIVERSITY</span>
+          <span class="logo-main">CSIT Webring</span>
+        </span>
+        <span class="logo-rule" aria-hidden="true"></span>
+        <span class="logo-tag">computer<br />science<br />webring</span>
+      </a>
+    </header>
+
+    <!-- Mobile fixed search -->
+    <div class="mobile-search-bar">
+      <input
+        type="search"
+        id="search-mobile"
+        placeholder="Search by name, year or url..."
+        aria-label="Search by name, year or URL"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <!-- Left-aligned editorial column + directory -->
+    <div class="content-col">
+      <section class="intro" aria-label="About NED Webring">
+        <p class="intro-text">
+          Welcome to the official webring of students studying CSIT at
+          <a href="https://www.neduet.edu.pk/" target="_blank" rel="noopener">NED University</a>.
+          This is an ongoing project to connect our students' personal websites and make them more visible to the public.
+        </p>
+        <p class="intro-text intro-text--second">
+          Nedian and got a portfolio to showcase Ay? Join the list by
+          <a href="https://github.com/DanyalAbbas/nedwebring#joining-the-webring" target="_blank" rel="noopener">opening a PR</a>.
+        </p>
+      </section>
+
+      <section class="directory" id="sites" aria-label="Webring directory">
+        <div class="table-head">
+          <span class="col-name">NAME</span>
+          <span class="col-year">YEAR</span>
+          <span class="col-url">URL</span>
+        </div>
+        <div id="webring-list" class="webring-list" role="list"></div>
+        <p id="empty-state" class="empty-state" hidden>
+          No sites match <strong id="empty-query"></strong>.
+          <button id="clear-search" type="button" class="clear-btn">Clear</button>
+        </p>
+      </section>
+    </div>
+
+    <!-- Fixed top-right links (desktop) -->
+    <nav class="top-links" aria-label="Resources">
+      <a href="https://en.wikipedia.org/wiki/Webring" target="_blank" rel="noopener">what's a webring?</a>
+      <a href="https://github.com/JusGu/uwatering" target="_blank" rel="noopener">inspired by uwatering</a>
+    </nav>
+
+    <!-- Fixed bottom-right search + ring chart (desktop) -->
+    <aside class="ring-panel" aria-label="Search and ring map">
+      <input
+        type="search"
+        id="search"
+        placeholder="Search by name, year or url..."
+        aria-label="Search by name, year or URL"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div id="webring-chart" class="webring-chart">
+        <div id="chart-container" class="chart-container"></div>
+      </div>
+    </aside>
+
+    <!-- Mobile fixed bottom footer drawer -->
+    <footer class="mobile-footer">
+      <div class="mobile-footer-bar">
+        <button id="ring-toggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          <img src="./webAssets/icons/expand.svg" alt="" width="16" height="16" />
+          <span id="ring-toggle-label">MORE INFO</span>
+        </button>
+        <div class="mobile-footer-links">
+          <a href="https://en.wikipedia.org/wiki/Webring" target="_blank" rel="noopener">what's a webring?</a>
+          <a href="https://github.com/JusGu/uwatering" target="_blank" rel="noopener">uwatering</a>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <p class="mobile-drawer-text">
+          Welcome to the official webring of students studying CSIT at
+          <a href="https://www.neduet.edu.pk/" target="_blank" rel="noopener">NED University</a>.
+          Nedian and got a portfolio to showcase Ay? Join the list by
+          <a href="https://github.com/DanyalAbbas/nedwebring#joining-the-webring" target="_blank" rel="noopener">opening a PR</a>.
+        </p>
+        <div id="webring-chart-mobile" class="webring-chart-mobile">
+          <div id="chart-container-mobile" class="chart-container-mobile"></div>
+        </div>
+      </div>
+
+      <div class="mobile-brand">
+        <img src="./webAssets/ned-logo.png" alt="NED University emblem" width="24" height="24" />
+        <span>NED CSIT Webring</span>
+      </div>
+    </footer>
+
+    <!-- Faint ASCII NED gear motif (mirrors uwatering background) -->
+    <div class="bg-motif" aria-hidden="true">
+      <pre>                                        ░░░░░░░░
+                            ░░░░        ░      ░░        ░░░
+                        ░░     ░░      ░░       ░       ░    ░░░
+                        ░        ░  ░░░░        ░░░░  ░░       ░
+                         ░        ░░ ░░░ ░░░░ ░ ░░░░░░░        ░
+               ░░        ░   ░░ ░░░░░░ ░░ ░░░░░ ░░░ ░░░ ░░    ░░
+             ░░  ░░   ░░░   ░░░  ░ ░░░░░░░░░ ░░░░░░ ░░  ░░░░ ░ ░░     ░░ ░░
+           ░        ░░ ░░░   ░░░░░░░░░░          ░░░░░░░  ░░░░░  ░░░       ░░
+           ░        ░░░░░░   ░░░                        ░░░░░░░░░░░░        ░
+            ░░     ░░  ░ ░░░░                              ░░░░░░░ ░░      ░
+             ░░  ░   ░░░░               ░░░░ ░░░              ░░░░░░      ░
+            ░░░░ ░░  ░░        ░░░░░ ░░░░░     ░░░░░░░░░░        ░░  ░░░░ ░
+    ░░░░░  ░░░░░   ░░  ░░░░░░░      ░░░           ░░      ░░░░░░  ░░░░░░   ░░
+    ░        ░░ ░░░  ░░      ░░  ░░░                 ░░   ░      ░░ ░░     ░░░░    ░
+   ░       ░░░░░ ░ ░░    ░░░░░░░░                      ░░░░░░░     ░ ░░  ░░░░       ░
+  ░░       ░░░░░░ ░░     ░░░░░      ░              ░      ░░░░░     ░░ ░ ░  ░░      ░░
+    ░░   ░░░░░ ░  ░                ░     ░ ░░░░░░  ░                 ░ ░░ ░░░░     ░░
+       ░ ░░░░ ░  ░             ░  ░░░░░░ ░      ░ ░░  ░    ░          ░ ░░░ ░░░  ░░
+       ░░ ░ ░░░  ░      ░      ░                      ░░░  ░          ░  ░ ░  ░░░
+      ░░░░░░░░   ░    ░░                   ░               ░░  ░ ░    ░  ░░░░ ░░░░
+ ░░░░░░ ░░░░ ░   ░       ░           ░  ░ ░░ ░░                ░      ░░  ░ ░░░░ ░
+░       ░░░░░░   ░     ░             ░░░░░░░░░░░░                ░    ░   ░░ ░░░     ░░░
+░      ░░░░░░░   ░                ░░░░░░░░░░░░░░░░░░░░                ░   ░░░░░░░      ░
+░       ░░░░░░   ░░             ░░░░░░░░░░░░░░░░░░░░░░░░              ░   ░░ ░░░       ░
+░░░     ░░░░░░    ░          ░ ░░░░░░░░░░░░░░░░░░░░░░░░░░            ░    ░░░░░░       ░
+      ░ ░░░░░░    ░░        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░          ░    ░░░  ░ ░░░░
+      ░░ ░░░░░     ░░    ░ ░░░░░░░░░░     ░░░░░░░░░░░░░░░░░░░       ░     ░ ░░░░░░
+       ░      ░     ░    ░ ░░░░░░░░      ░░░░░░░░░░░░░░░░░░░░      ░     ░░░░░░ ░
+     ░░    ░░ ░░     ░     ░░░░░░░         ░░░░░░░░░░░░░░░░░░     ░     ░░░░░   ░░
+  ░░      ░░░░░░      ░░░ ░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░░░░░░ ░  ░      ░░░  ░    ░░░
+  ░░      ░░░░ ░░      ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      ░ ░░░░░      ░░
+   ░        ░░░░░░░     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░     ░░░░░ ░        ░
+    ░░ ░░░░░░░░░░ ░░      ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      ░░  ░░░░░░     ░
+            ░ ░░░░░ ░░     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░     ░░  ░░░░░░░     ░
+             ░ ░░     ░░     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░     ░░░    ░░ ░
+             ░      ░░ ░░░      ░░░░░░░░░░░░░░░░░░░░░░░░      ░░░ ░      ░░
+           ░░       ░░    ░░░      ░░░░░░░░░░░░░░░░░░      ░░░   ░░░       ░
+          ░░                 ░░░░        ░░░░░░        ░░░░                 ░
+            ░     ░░░░░         ░░░░░░░           ░░░░░░          ░░       ░░
+             ░░░░░    ░░░      ░░░  ░░ ░░░░░░░░░░░░░ ░░░░      ░░░  ░░░  ░░
+                        ░░     ░ ░ ░░░ ░░░░ ░░ ░   ░░░░ ░     ░        ░░
+                        ░        ░░░ ░░░ ░░░░░░░░░░░░ ░       ░
+                       ░░       ░░  ░░░░        ░░░░ ░░        ░
+                        ░░░    ░       ░       ░░      ░░     ░░
+                            ░░░         ░      ░         ░░░░
+                                        ░░░░░░░░</pre>
+    </div>
+  </main>
+
+  <div id="redirect-overlay" class="redirect-overlay" hidden role="status" aria-live="polite">
+    <p class="redirect-text" id="redirect-text">redirecting...</p>
+  </div>
+</body>
+</html>
