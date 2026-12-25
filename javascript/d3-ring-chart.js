@@ -201,10 +201,17 @@
     function updateStats(term) {
       const total = sites.length;
       const count = term ? sites.filter((site) => matchesSite(site, term)).length : 0;
-      statsDisplay.text(term ? `Sites: ${total} | Highlighted: ${count}` : `Sites: ${total}`);
-      const textWidth = statsDisplay.node().getComputedTextLength();
+      const label = term ? `Sites: ${total}  |  Highlighted: ${count}` : `Sites: ${total}`;
+      statsDisplay.text(label);
+      // getBBox is more accurate than getComputedTextLength for mixed fonts
+      let textWidth;
+      try {
+        textWidth = statsDisplay.node().getBBox().width;
+      } catch (e) {
+        textWidth = statsDisplay.node().getComputedTextLength();
+      }
       statsBackground
-        .attr("width", textWidth + 16)
+        .attr("width", Math.ceil(textWidth) + 20)
         .attr("height", 24);
     }
 
@@ -343,6 +350,11 @@
     updateStats(currentTerm());
     const chart = { highlight, fitToView };
     charts.set(containerId, chart);
+
+    // If a search term was already applied before this chart was built, sync it now.
+    const existingTerm = currentTerm();
+    if (existingTerm) highlight(existingTerm);
+
     return chart;
   }
 
