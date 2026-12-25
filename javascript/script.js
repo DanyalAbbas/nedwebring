@@ -281,6 +281,8 @@
 
     if (window.NEDRing && window.innerWidth >= DESKTOP_BP) {
       window.NEDRing.initDesktop();
+    } else if (window.NEDRing && window.innerWidth < DESKTOP_BP) {
+      window.NEDRing.initMobile();
     }
   }
 

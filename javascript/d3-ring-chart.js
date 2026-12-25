@@ -180,14 +180,14 @@
       .attr("fill", COLORS.statsBg)
       .attr("opacity", 0.55)
       .attr("x", 8)
-      .attr("y", height - 32)
+      .attr("y", 8)
       .attr("rx", 4)
       .attr("ry", 4);
 
     const statsDisplay = svg
       .append("text")
       .attr("x", 16)
-      .attr("y", height - 15)
+      .attr("y", 25)
       .attr("fill", "#FFFFFF")
       .attr("font-family", '"latin-mono-cond-oblique", "latin-mono-regular", ui-monospace, monospace')
       .attr("font-style", "italic")
@@ -205,9 +205,7 @@
       const textWidth = statsDisplay.node().getComputedTextLength();
       statsBackground
         .attr("width", textWidth + 16)
-        .attr("height", 24)
-        .attr("y", height - 32);
-      statsDisplay.attr("y", height - 15);
+        .attr("height", 24);
     }
 
     function fitToView() {
