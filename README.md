@@ -28,7 +28,7 @@ Adapted from the open-source [UW CS Webring](https://github.com/JusGu/uwatering)
 ## Widget template
 
 <div align="center">
-  <img width="80" alt="NED CSIT Webring icon" src="https://nedwebring.danyalabbas.dev/icon.black.svg" />
+  <img width="80" alt="NED CSIT Webring icon" src="https://nedwebring.danyalabbas.dev/icon.white.svg" />
 </div>
 
 Since every website is unique, feel free to give the widget your own flair. Here are templates to get you started — replace `your-site-here` with your actual site URL as it appears in `webringData.sites`.
@@ -69,7 +69,7 @@ For dark-themed websites, use `icon.white.svg` instead. Feel free to host the ic
 |:---:|---|---|
 | <img width="24" src="https://nedwebring.danyalabbas.dev/icon.black.svg" alt="black icon" /> | Black | `https://nedwebring.danyalabbas.dev/icon.black.svg` |
 | <img width="24" src="https://nedwebring.danyalabbas.dev/icon.red.svg" alt="red icon" /> | Red | `https://nedwebring.danyalabbas.dev/icon.red.svg` |
-| — | White | `https://nedwebring.danyalabbas.dev/icon.white.svg` *(use on dark backgrounds)* |
+| <img width="24" src="https://nedwebring.danyalabbas.dev/icon.white.svg" alt="white icon" /> | White | `https://nedwebring.danyalabbas.dev/icon.white.svg` *(use on dark backgrounds)* |
 | — | Custom (React) | [`icon.custom.tsx`](./icon.custom.tsx) |
 
 ---
